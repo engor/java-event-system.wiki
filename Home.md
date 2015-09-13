@@ -2,21 +2,16 @@
 
 ### What inside
 
-* EventHandler - this is an event object, that will be generate (fire) event signal.
+* Event & SimpleEvent - this is an event object, that will be generate (fire) event signal.
 * IEventListener - listener, that will be subscribed to event and receive signal.
 * EventSystem - optional static class, that helps un-subscribe all events when object become to die (need to call it manually).
-
-### Features
-
-* Unlimited event listeners.
-* Pause/resume for events.
 
 ### How to use
 
 Best practice is make event object 'public final', and so create it at instance creation time.
 This allow to subscribe at any time.
   
-`public final EventHandler<MyEventArgs> eventSomethingHappen = EventSystem.newEvent(this);`
+`public final Event<MyEventArgs> eventSomethingHappen = EventSystem.newEvent(this);`
   
 If you want to use EventSystem, object must implement IWithEvents. This interface is empty, but it unify all objects with events.
   
@@ -36,3 +31,7 @@ Then you may subscribe event from anywhere your instance available:
 When object become to die, and you create event via EventSystem, you may unsubscribe from all listeners by call one line of code:
   
 `EventSystem.remove(this); // remove from event system, not from memory`  
+
+When closing app you may unsubscribe all app events:
+
+`EventSystem.removeAllObjects();`  
